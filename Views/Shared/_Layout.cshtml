@@ -1,0 +1,227 @@
+@{
+    var panelTitle = ViewData["PanelTitle"] as string ?? (ViewData["Title"] as string) ?? "THE GLANG RESTAURANT";
+    var panelSubtitle = ViewData["PanelSubtitle"] as string ?? "BEST RESTAURANT";
+    var heroImage = ViewData["HeroImage"] as string ?? "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1600&auto=format&fit=crop";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] ?? panelTitle) - The_GLANG_Restaurant</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #0b0b0b;
+            --text: #eaeaea;
+            --muted: #b9b9b9;
+            --accent: #e3b341;
+            --accent-2: #ffffff1a;
+        }
+        html, body {
+            height: 100%;
+        }
+        body {
+            margin: 0;
+            font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            color: var(--text);
+            background: #000;
+        }
+        a { color: var(--text); text-decoration: none; }
+        a:hover { color: #fff; }
+
+        /* Split layout */
+        .split-page {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr; /* slightly wider image */
+            min-height: 100vh;
+        }
+        .split-left {
+            background-image: url('@heroImage');
+            background-size: cover;
+            background-position: center center;
+            position: relative;
+        }
+        .split-left::after { /* subtle vignette */
+            content: "";
+            position: absolute; inset: 0;
+            background: linear-gradient(90deg, rgba(0,0,0,0.25), rgba(0,0,0,0.05));
+        }
+        .split-right {
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 56px 40px;
+        }
+        .panel {
+            width: min(720px, 100%);
+        }
+        .panel-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .panel-title {
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin: 0;
+            font-size: clamp(28px, 4vw, 46px);
+        }
+        .title-underline {
+            width: 56px; height: 3px; margin: 14px auto 10px auto; background: var(--accent);
+            border-radius: 2px;
+        }
+        .panel-subtitle {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+        .panel-quote {
+            font-size: 48px; line-height: 0; opacity: .7; margin: 24px 0 12px 0; text-align: center;
+        }
+        .panel-copy {
+            color: var(--muted); text-align: center; max-width: 56ch; margin: 0 auto 22px auto; font-weight: 300;
+        }
+        .top-nav { /* header with brand and links */ 
+            position: absolute; left: 28px; right: 28px; top: 24px;
+            display: flex; align-items: center; justify-content: space-between; z-index: 3;
+        }
+        .brand { font-family: 'Onyx', 'Anton', 'Bebas Neue', Impact, 'Arial Black', sans-serif; font-size: 34px; font-weight: 900; color: #fff; letter-spacing: .5px; }
+        .brand .accent { color: var(--accent); }
+        .nav-links { display: flex; gap: 14px; }
+        .nav-links a { color: var(--muted); font-size: 14px; }
+        .nav-links a.active, .nav-links a:hover { color: #fff; }
+
+        .panel-content { margin-top: 18px; }
+
+        /* Forms */
+        .form-group { margin-bottom: 16px; }
+        .form-label { font-size: 14px; color: var(--muted); margin-bottom: 6px; display: inline-block; }
+        .form-control, input[type="text"], input[type="datetime-local"], input[type="number"], select, textarea {
+            width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--accent-2);
+            background: #121212; color: #f2f2f2; outline: none; transition: border-color .2s ease, box-shadow .2s ease;
+        }
+        .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #e3b34122; }
+        .text-danger { color: #ff6b6b; font-size: 13px; font-weight: 700; }
+
+        .btn-accent { background: var(--accent); color: #1a1a1a; border: 0; padding: 12px 18px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+        .btn-accent:hover { filter: brightness(1.05); }
+        .btn-link { color: var(--muted); margin-left: 14px; font-size: 14px; }
+        .btn-link:hover { color: #fff; }
+        
+        /* Buttons - map Bootstrap-like classes to theme */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+               padding: 10px 16px; border-radius: 10px; border: 1px solid var(--accent-2); background: #141414;
+               color: #f2f2f2; font-weight: 600; font-size: 14px; cursor: pointer; transition: background .15s ease, border-color .15s ease, transform .05s ease; text-decoration: none; }
+        .btn:hover { background: #1b1b1b; border-color: #2a2a2a; }
+        .btn:active { transform: translateY(1px); }
+        .btn-sm { padding: 6px 10px; border-radius: 8px; font-size: 13px; }
+        .btn-lg { padding: 14px 20px; font-size: 16px; border-radius: 12px; }
+
+        .btn-primary { background: var(--accent); color: #1a1a1a; border-color: var(--accent); }
+        .btn-primary:hover { filter: brightness(1.05); }
+
+        .btn-info { background: #2d87f0; border-color: #2d87f0; color: #fff; }
+        .btn-info:hover { filter: brightness(1.05); }
+
+        .btn-success { background: #2ba673; border-color: #2ba673; color: #fff; }
+        .btn-success:hover { filter: brightness(1.05); }
+
+        .btn-danger { background: #e25245; border-color: #e25245; color: #fff; }
+        .btn-danger:hover { filter: brightness(1.05); }
+
+        .btn-warning { background: #f0c24b; border-color: #f0c24b; color: #1a1a1a; }
+        .btn-warning:hover { filter: brightness(1.05); }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; background: #0f0f0f; border-radius: 12px; overflow: hidden; }
+        thead { background: #151515; }
+        th, td { padding: 14px 16px; border-bottom: 1px solid #232323; }
+        th { color: #cfcfcf; font-weight: 600; text-align: left; font-size: 14px; letter-spacing: .3px; }
+        td { color: #eaeaea; font-size: 14px; }
+        .table-actions a { display: inline-block; margin-right: 8px; padding: 6px 10px; border-radius: 8px; background: #171717; color: #eaeaea; font-size: 13px; }
+        .table-actions a:hover { background: #222; }
+
+        /* Key-value lists (delete panels) */
+        .panel-content dl { 
+            display: grid; 
+            grid-template-columns: minmax(140px, 220px) 1fr; 
+            column-gap: 18px; 
+            row-gap: 10px; 
+            align-items: baseline; 
+            margin: 0 0 18px 0;
+        }
+        .panel-content dl.row { /* override legacy bootstrap row layout */
+            margin-left: 0; margin-right: 0;
+        }
+        .panel-content dt { font-weight: 800; color: #f2f2f2; }
+        .panel-content dd { margin: 0; color: #d6d6d6; }
+
+        /* Utilities */
+        .mt-2{margin-top:.5rem}.mt-3{margin-top:1rem}.mt-4{margin-top:1.5rem}
+        .mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:1rem}.mb-4{margin-bottom:1.5rem}
+        .text-center{text-align:center}
+
+        /* Responsive */
+        @@media (max-width: 992px) {
+            .split-page { grid-template-columns: 1fr; }
+            .split-left { min-height: 40vh; }
+            .split-right { min-height: 60vh; padding: 28px 20px; }
+            .top-nav { position: static; justify-content: center; margin-bottom: 10px; }
+        }
+    /* Footer */
+        .site-footer { background: rgba(10,10,10,.94); border-top: 1px solid #222; color: var(--muted); }
+        .footer-content { max-width: 1200px; margin: 0 auto; padding: 12px 16px; display:flex; align-items:center; justify-content:center; gap:10px; font-size: 14px; }
+        .footer-link { color: var(--muted); }
+        .footer-link:hover { color: #fff; }
+        .sep { color:#444; }
+    </style>
+</head>
+<body>
+    <div class="split-page">
+        <aside class="split-left"></aside>
+        <div class="split-right">
+            <nav class="top-nav">
+                <div class="brand">The_<span class="accent">GLANG</span>_Restaurant</div>
+                <div class="nav-links">
+                    <a asp-controller="Restaurant" asp-action="Index">Restaurants</a>
+                    <a asp-controller="Reservation" asp-action="Index">Reservations</a>
+                </div>
+            </nav>
+            <div class="panel">
+                <header class="panel-header">
+                    <h1 class="panel-title">@panelTitle</h1>
+                    <div class="title-underline" role="presentation"></div>
+                    <div class="panel-subtitle">@panelSubtitle</div>
+                    <div class="panel-quote" aria-hidden="true">&ldquo;</div>
+                    <p class="panel-copy">
+                      A restaurant is a place where you go to celebrate a special occasion, or to create a new one.
+                    </p>
+                </header>
+                <section class="panel-content">
+                    @RenderBody()
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <span>&copy; @DateTime.Now.Year - The_GLANG_Restaurant</span>
+            <span class="sep">•</span>
+            <a asp-controller="Home" asp-action="Privacy" class="footer-link">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

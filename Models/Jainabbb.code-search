@@ -1,0 +1,151 @@
+# Query: Jainabbb
+# ContextLines: 1
+
+43 results - 24 files
+
+Jainabbb_Restaurant_Project_FinalLY.sln:
+  4  MinimumVisualStudioVersion = 10.0.40219.1
+  5: Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jainabbb_Restaurant_Project_FinalLY", "Jainabbb_Restaurant_Project_FinalLY.csproj", "{18A21062-9B08-51CF-5387-4220A4A10B0F}"
+  6  EndProject
+
+Models\ErrorViewModel.cs:
+  1: namespace Alyza_Activity_26666.Models;
+  2  
+
+Models\JainabbbReservation.cs:
+  4  
+  5: namespace Alyza_Activity_26666.Models
+  6  {
+
+Models\JainabbbRestaurant.cs:
+  5  
+  6: namespace Alyza_Activity_26666.Models
+  7  {
+
+Models\MongoDBSettings.cs:
+  1: namespace Alyza_Activity_26666.Models;
+  2  
+
+obj\Debug\net9.0\Jainabbb_Restaurant_Project_FinalLY.AssemblyInfo.cs:
+  12  
+  13: [assembly: System.Reflection.AssemblyCompanyAttribute("Jainabbb_Restaurant_Project_FinalLY")]
+  14  [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
+
+  16  [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+  17: [assembly: System.Reflection.AssemblyProductAttribute("Jainabbb_Restaurant_Project_FinalLY")]
+  18: [assembly: System.Reflection.AssemblyTitleAttribute("Jainabbb_Restaurant_Project_FinalLY")]
+  19  [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
+
+obj\Debug\net9.0\Jainabbb_Restaurant_Project_FinalLY.GeneratedMSBuildEditorConfig.editorconfig:
+   9  build_property._SupportedPlatformList = Linux,macOS,Windows
+  10: build_property.RootNamespace = Jainabbb_Restaurant_Project_FinalLY
+  11: build_property.RootNamespace = Jainabbb_Restaurant_Project_FinalLY
+  12  build_property.ProjectDir = C:\Users\ADMIN\Pictures\Alyza_Activity_26666\Alyza_Activity_26666\
+
+Services\IReservationService.cs:
+  1  using MongoDB.Bson;
+  2: using Alyza_Activity_26666.Models;
+  3  
+  4: namespace Alyza_Activity_26666.Services
+  5  {
+
+Services\IRestaurantService.cs:
+  1  using MongoDB.Bson;
+  2: using Alyza_Activity_26666.Models;
+  3  
+  4: namespace Alyza_Activity_26666.Services
+  5  {
+
+Services\ReservationService.cs:
+  2  using MongoDB.Bson;
+  3: using Alyza_Activity_26666.Models;
+  4  
+  5: namespace Alyza_Activity_26666.Services
+  6  {
+
+Services\RestaurantReservationDbContext.cs:
+  1  using Microsoft.EntityFrameworkCore;
+  2: using Alyza_Activity_26666.Models;
+  3  
+  4: namespace Alyza_Activity_26666.Services
+  5  {
+
+Services\RestaurantService.cs:
+  3  using MongoDB.Driver;
+  4: using Alyza_Activity_26666.Models;
+  5  
+  6: namespace Alyza_Activity_26666.Services
+  7  {
+
+ViewModels\ReservationAddViewModel.cs:
+  1: using Alyza_Activity_26666.Models;
+  2  
+  3: namespace Alyza_Activity_26666.ViewModels
+  4  {
+
+ViewModels\ReservationListViewModel.cs:
+  1: using Alyza_Activity_26666.Models;
+  2  
+  3: namespace Alyza_Activity_26666.ViewModels
+  4  {
+
+ViewModels\RestaurantAddViewMode.cs:
+  1: using Alyza_Activity_26666.Models;
+  2  
+  3: namespace Alyza_Activity_26666.ViewModels
+  4  {
+
+ViewModels\RestaurantListViewModel.cs:
+  1: using Alyza_Activity_26666.Models;
+  2  
+  3: namespace Alyza_Activity_26666.ViewModels
+  4  {
+
+Views\_ViewImports.cshtml:
+  1: @using Alyza_Activity_26666
+  2: @using Alyza_Activity_26666.Models
+  3  
+  4: @using Alyza_Activity_26666.ViewModels
+  5  
+
+Views\Home\Privacy.cshtml:
+  12          <p>
+  13:             Ako si Jainab, ug kini ang polisiya sa pagkapribado sa among website. Ang Jainabbb Restaurant ("kami" o "among") ang nagpadagan sa website sa Jainabbb Restaurant (ang "Serbisyo").
+  14              Kini nga panid nagpahibalo kanimo sa among mga polisiya bahin sa pagkolekta, paggamit, ug pagbutyag sa personal nga datos kung imong gamiton ang among Serbisyo ug ang mga kapilian nga imong maangkon kalabot sa maong datos.
+
+  32          <p>
+  33:             Ang Jainabbb Restaurant naggamit sa mga nakolekta nga datos alang sa lain-laing mga katuyoan:
+  34          </p>
+
+Views\Reservation\Add.cshtml:
+  1: @model Alyza_Activity_26666.ViewModels.ReservationAddViewModel
+  2  
+
+Views\Reservation\Delete.cshtml:
+  1: @model Alyza_Activity_26666.Models.Reservation
+  2  
+
+Views\Reservation\Edit.cshtml:
+  1: @model Alyza_Activity_26666.Models.Reservation
+  2  
+
+Views\Reservation\Index.cshtml:
+  1: @model Alyza_Activity_26666.ViewModels.ReservationListViewModel
+  2  
+
+Views\Restaurant\Add.cshtml:
+  1: @model Alyza_Activity_26666.Models.Restaurant // Make sure this model name is correct
+  2  
+
+Views\Shared\_Layout.cshtml:
+   5      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   6:     <title>@ViewData["Title"] - The_Alyza__Restaurant</title>
+   7      <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+  22              <div class="sidebar-header">
+  23:                 <span class="sidebar-logo">The_Alyza_Restaurant</span>
+  24              </div>
+
+  53          <footer class="footer">
+  54:             &copy; 2025 - The_Alyza_Restaurant - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+  55          </footer>

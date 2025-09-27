@@ -1,0 +1,60 @@
+@model Alyza_Activity_26666.ViewModels.ReservationAddViewModel
+
+@{
+    ViewData["Title"] = "Add Reservation";
+}
+
+<div class="split-section">
+    <!-- Left: Full-bleed image -->
+    <div class="split-left" aria-hidden="true">
+        <!-- Decorative only -->
+    </div>
+
+    <!-- Right: Dark panel with content -->
+    <div class="split-right">
+        <div class="panel">
+            <h1 class="panel-title">Reserve</h1>
+            <div class="title-underline" role="presentation"></div>
+            <div class="panel-subtitle">@("Reserve at "+ Model.RestaurantName)</div>
+
+            <div class="panel-quote" aria-hidden="true">&ldquo;</div>
+            <p class="panel-copy">
+                Book your table in seconds. We prepare the season's best, sourced locally and crafted for you.
+            </p>
+
+            <form asp-action="Add" class="reservation-form">
+                @* anti-forgery token (harmless even if not validated server-side) *@
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                @* Keep the selected restaurant reference *@
+                <input type="hidden" asp-for="Reservation.RestaurantId" />
+                <input type="hidden" asp-for="Reservation.RestaurantName" />
+
+                <div class="form-group">
+                    <label asp-for="Reservation.Name" class="form-label"></label>
+                    <input asp-for="Reservation.Name" class="form-control dark-input" placeholder="Enter your full name" />
+                    <span asp-validation-for="Reservation.Name" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Reservation.Mobile" class="form-label"></label>
+                    <input asp-for="Reservation.Mobile" class="form-control dark-input" placeholder="Enter your mobile number" />
+                    <span asp-validation-for="Reservation.Mobile" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Reservation.date" class="form-label"></label>
+                    <input asp-for="Reservation.date" class="form-control dark-input" />
+                    <span asp-validation-for="Reservation.date" class="text-danger"></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-accent">Add Reservation</button>
+                    <a asp-controller="Restaurant" asp-action="Index" class="btn-link">Back to Restaurant List</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
